@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="location-guard.js"></script>
 <title>Yokshith — Birth Certificate</title>
 <meta name="theme-color" content="#fffaf0">
@@ -69,17 +69,18 @@ a{color:inherit;text-decoration:none}
 .page{position:relative;z-index:2;min-height:100dvh;padding:clamp(18px,4vw,44px);display:flex;align-items:center;justify-content:center}
 .stage{width:min(1180px,100%);display:grid;grid-template-columns:minmax(300px,430px) 1fr;gap:clamp(18px,4vw,34px);align-items:stretch;transform-style:preserve-3d}
 
-.intro,.viewer{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,250,238,.42));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.9);border-radius:34px;transition:transform .35s var(--ease)}
+.intro,.viewer{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,250,238,.42));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.9);border-radius:34px;transition:transform .35s var(--ease);min-width:0}
 
 .intro{padding:clamp(26px,4vw,42px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
 .intro::before{content:'';position:absolute;inset:auto -30% -35% -30%;height:55%;background:radial-gradient(circle,rgba(216,183,106,.24),transparent 70%)}
+.intro-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(173,129,48,.3) transparent;padding:2px 2px 0 0}
 
 .intro-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
 .eyebrow{font-family:'Space Grotesk',sans-serif;font-size:.66rem;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}
 .title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.7rem,7.6vw,4.6rem);line-height:.96;font-weight:700;letter-spacing:-.03em}
 
 /* signature 3D medallion */
-.medallion{position:relative;width:74px;height:74px;flex:0 0 auto;perspective:700px;margin-top:2px}
+.medallion{position:relative;width:74px;height:74px;flex:0 0 auto;perspective:700px;margin-top:8px;margin-right:4px}
 .medallion-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:medallion-idle 9s ease-in-out infinite}
 @keyframes medallion-idle{0%,100%{transform:rotateY(-14deg) rotateX(6deg)}50%{transform:rotateY(14deg) rotateX(-4deg)}}
 .medallion-face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;backface-visibility:hidden}
@@ -87,25 +88,75 @@ a{color:inherit;text-decoration:none}
 .medallion-face.front span{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.5rem;color:#5b3f10;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 .medallion-rim{position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 0deg,#f5dca1,#a97e2c,#f5dca1,#8a651f,#f5dca1);opacity:.9;filter:blur(.2px)}
 
-.copy{color:var(--muted);font-weight:700;line-height:1.85;margin:20px 0 20px}
-.meta-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.intro-sub{font-family:'Space Grotesk',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.copy{color:var(--muted);font-weight:700;line-height:1.8;margin:18px 0;max-width:44ch}
+.meta-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.65);border:1px solid var(--line);font-family:'Space Grotesk',sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-deep)}
 .chip svg{width:12px;height:12px}
 
-.back{display:inline-flex;align-items:center;gap:10px;width:max-content;padding:13px 20px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid var(--line);box-shadow:0 10px 30px rgba(88,65,24,.1);font-weight:800;color:#6f4f14;transition:transform .25s var(--spring),box-shadow .25s}
-.back:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(88,65,24,.16)}
+/* record summary */
+.record-card{padding:16px 18px;margin-bottom:22px;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.74),rgba(255,248,232,.44));border:1px solid rgba(201,161,76,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.86),0 14px 34px rgba(88,65,24,.07)}
+.record-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-family:'Space Grotesk',sans-serif;font-size:.56rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep)}
+.record-count{padding:3px 8px;border-radius:999px;background:rgba(173,129,48,.1);border:1px solid rgba(173,129,48,.18);font-size:.52rem;letter-spacing:.12em;color:var(--gold)}
+.record-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.record-grid > div{min-width:0}
+.record-grid dt{font-family:'Space Grotesk',sans-serif;font-size:.52rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.record-grid dd{font-size:.86rem;font-weight:800;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+
+/* actions */
+.intro-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:999px;font-weight:800;font-size:.82rem;line-height:1;transition:transform .25s var(--spring),box-shadow .25s,background .25s,color .25s}
+.action svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.action.primary{background:linear-gradient(135deg,#efd48e,#c29434 55%,#a97e2c);color:#2c1d05;border:1px solid rgba(120,82,18,.38);box-shadow:0 14px 34px rgba(140,101,31,.28),inset 0 1px 0 rgba(255,255,255,.55)}
+.action.primary:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(140,101,31,.34),inset 0 1px 0 rgba(255,255,255,.65)}
+.action.primary:active{transform:translateY(0) scale(.98)}
+.action.secondary{background:rgba(255,255,255,.64);border:1px solid var(--line);color:#6f4f14;box-shadow:0 10px 28px rgba(88,65,24,.09)}
+.action.secondary:hover{transform:translateY(-2px);background:rgba(255,255,255,.82);box-shadow:0 16px 34px rgba(88,65,24,.14)}
+.action:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.intro-note{margin-top:12px;font-size:.7rem;font-weight:700;line-height:1.5;color:var(--muted);opacity:.85}
+[hidden]{display:none !important}
 
 /* ---------- viewer ---------- */
 .viewer{min-height:82dvh;padding:14px;display:flex;flex-direction:column;gap:12px}
+@media(min-width:901px){
+  .page{height:100dvh;min-height:100dvh;align-items:stretch}
+  .stage{height:100%;min-height:0}
+  .intro,.viewer{height:100%;min-height:0}
+  .viewer{overflow:hidden}
+  .canvas-wrap{min-height:0}
+}
+@media(min-width:901px) and (max-height:820px){
+  .intro{padding:24px 30px}
+  .title{font-size:3.1rem}
+  .copy{margin:12px 0;line-height:1.65}
+  .meta-chips{margin-bottom:14px}
+  .intro-actions{margin-bottom:12px}
+  .action{padding:11px 16px;font-size:.76rem}
+  .record-card{padding:12px 14px;margin-bottom:12px}
+  .record-grid{gap:10px 14px}
+  .record-grid dd{font-size:.8rem}
+}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border-radius:24px;background:rgba(255,255,255,.54);border:1px solid rgba(216,183,106,.22);box-shadow:0 12px 32px rgba(80,59,23,.1)}
-.bar-title{font-family:'Space Grotesk',sans-serif;font-size:.66rem;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);text-align:center;flex:1}
+.bar-title{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:'Space Grotesk',sans-serif;font-size:.66rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);text-align:center;flex:1;min-width:0}
+.bar-sub{font-size:.54rem;font-weight:700;letter-spacing:.18em;color:var(--muted)}
 .controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .ctl{min-width:44px;height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,240,204,.66));border:1px solid rgba(181,135,42,.28);color:#3e2d10;font-weight:900;box-shadow:0 8px 22px rgba(110,80,24,.1);transition:transform .2s var(--spring),opacity .2s,box-shadow .2s}
 .ctl:hover:not(:disabled){transform:translateY(-2px) scale(1.03);box-shadow:0 12px 26px rgba(110,80,24,.16)}
 .ctl:active:not(:disabled){transform:translateY(0) scale(.97)}
 .ctl:disabled{opacity:.36;cursor:not-allowed}
+.ctl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ctl .btn-label{font-family:'Space Grotesk',sans-serif;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.ctl-accent{background:linear-gradient(135deg,rgba(255,248,222,.96),rgba(239,212,142,.72));border-color:rgba(173,129,48,.38)}
+.ctl:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.bar.bottom .controls + .controls{border-left:1px solid rgba(216,183,106,.24);padding-left:14px}
 
-.canvas-wrap{position:relative;flex:1;display:grid;place-items:start center;overflow:auto;padding:clamp(12px,3vw,28px);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(239,229,206,.28));border:1px solid rgba(255,255,255,.72);perspective:1600px;touch-action:pan-y}
+.canvas-wrap{position:relative;flex:1;display:block;overflow:auto;padding:clamp(12px,3vw,28px);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(239,229,206,.28));border:1px solid rgba(255,255,255,.72);perspective:1600px;touch-action:pan-y}
+.frame-corners{position:absolute;inset:10px;z-index:2;pointer-events:none}
+.frame-corners i{position:absolute;width:26px;height:26px;border:0 solid rgba(173,129,48,.5)}
+.frame-corners i:nth-child(1){top:0;left:0;border-top-width:2px;border-left-width:2px;border-top-left-radius:8px}
+.frame-corners i:nth-child(2){top:0;right:0;border-top-width:2px;border-right-width:2px;border-top-right-radius:8px}
+.frame-corners i:nth-child(3){bottom:0;left:0;border-bottom-width:2px;border-left-width:2px;border-bottom-left-radius:8px}
+.frame-corners i:nth-child(4){bottom:0;right:0;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:8px}
 .canvas-wrap::before{content:'';position:absolute;inset:18px;border-radius:22px;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.74),transparent 46%);pointer-events:none}
 
 /* skeleton shown before first render */
@@ -113,7 +164,7 @@ a{color:inherit;text-decoration:none}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .cert-skeleton.hidden{display:none}
 
-.cert-canvas{position:relative;z-index:1;background:#fff;border-radius:12px;box-shadow:0 34px 90px rgba(53,39,14,.22),0 0 0 1px rgba(184,138,45,.15);transform:rotateX(1.5deg) rotateY(-1.5deg);transition:transform .35s var(--ease),box-shadow .35s,opacity .3s;pointer-events:none;-webkit-user-drag:none;opacity:0}
+.cert-canvas{position:relative;z-index:1;display:block;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 34px 90px rgba(53,39,14,.22),0 0 0 1px rgba(184,138,45,.15);transform:rotateX(1.5deg) rotateY(-1.5deg);transition:transform .35s var(--ease),box-shadow .35s,opacity .3s;pointer-events:none;-webkit-user-drag:none;opacity:0}
 .cert-canvas.ready{opacity:1;animation:cert-reveal .85s var(--spring)}
 @keyframes cert-reveal{0%{opacity:0;transform:rotateX(30deg) rotateY(-18deg) translateY(28px) scale(.92)}100%{opacity:1;transform:rotateX(1.5deg) rotateY(-1.5deg) translateY(0) scale(1)}}
 .canvas-wrap:hover .cert-canvas.ready{transform:rotateX(0) rotateY(0) translateY(-2px);box-shadow:0 42px 110px rgba(53,39,14,.25),0 0 0 1px rgba(184,138,45,.18)}
@@ -126,36 +177,80 @@ a{color:inherit;text-decoration:none}
 .status{min-width:74px;text-align:center;color:#806124;font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:800}
 .notice{font-size:.78rem;color:var(--muted);font-weight:700;text-align:center;line-height:1.55}
 .swipe-hint{display:none;text-align:center;font-family:'Space Grotesk',sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);opacity:.75;margin-top:-4px}
+.shortcut-hint{display:flex;align-items:center;justify-content:center;gap:5px;font-family:'Space Grotesk',sans-serif;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);opacity:.8;margin-top:-2px}
+.shortcut-hint kbd{min-width:19px;padding:2px 5px;border-radius:5px;background:rgba(255,255,255,.66);border:1px solid rgba(173,129,48,.24);box-shadow:0 1px 0 rgba(255,255,255,.8) inset;font:inherit;font-size:.56rem;color:var(--gold-deep);text-align:center}
+.shortcut-hint span{opacity:.45;margin:0 2px}
+
+.viewer-error{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center;background:linear-gradient(145deg,rgba(255,253,247,.94),rgba(248,240,222,.9));backdrop-filter:blur(8px);border-radius:26px}
+.viewer-error[hidden]{display:none}
+.err-mark{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(173,129,48,.12);border:1px solid var(--line);font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--gold-deep)}
+.viewer-error h2{font-family:'Cormorant Garamond',serif;font-size:1.55rem;line-height:1.1;font-weight:700}
+.viewer-error p{max-width:40ch;font-size:.84rem;font-weight:700;line-height:1.6;color:var(--muted)}
+.err-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px}
 
 .viewer:fullscreen{width:100vw;height:100vh;border-radius:0;background:linear-gradient(140deg,#fffdf7,#f8f3e7)}
 .viewer:fullscreen .canvas-wrap{border-radius:18px}
 
+@media(max-width:1100px){
+  .bar.bottom{flex-wrap:wrap;justify-content:center}
+  .bar.bottom .controls + .controls{border-left:0;padding-left:0}
+}
 @media(max-width:900px){
-  .page{align-items:flex-start}
+  .page{align-items:flex-start;padding-top:64px}
   .stage{grid-template-columns:1fr}
   .intro{min-height:auto}
-  .viewer{min-height:72dvh}
+  .intro-body{overflow:visible;flex:none;padding:0}
+  .viewer{min-height:70dvh}
   .medallion{width:60px;height:60px}
   .medallion-face.front span{font-size:1.2rem}
+  .record-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
-  .page{padding:10px}
+  .page{padding:64px 10px 18px}
   .intro,.viewer{border-radius:24px}
-  .bar{align-items:stretch;flex-direction:column}
-  .bar-title{order:-1}
+  .intro{padding:22px 20px}
+  .title{font-size:2.2rem}
+  .intro-sub{font-size:.55rem;margin-top:8px}
+  .copy{font-size:.9rem;line-height:1.65;margin:12px 0 14px}
+  .meta-chips{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-bottom:14px;padding-bottom:2px;scrollbar-width:none}
+  .meta-chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;white-space:nowrap;font-size:.58rem;padding:6px 10px}
+  .record-card{padding:14px;margin-bottom:0;border-radius:16px}
+  .record-head{font-size:.52rem;margin-bottom:10px}
+  .record-grid{gap:10px 12px}
+  .record-grid dt{font-size:.48rem}
+  .record-grid dd{font-size:.8rem}
+  .intro-actions{flex-direction:column;align-items:stretch;margin-bottom:12px}
+  .action{width:100%;padding:12px 16px;font-size:.78rem}
+  .intro-note{display:none}
+  .bar.top{flex-direction:row;align-items:center;padding:8px}
+  .bar.top .bar-title{order:0;flex:1;min-width:0;font-size:.6rem;letter-spacing:.2em}
+  .bar.top .bar-sub{display:none}
+  .bar.top .btn-label{display:none}
+  .bar.bottom{flex-direction:column;align-items:stretch;gap:8px}
+  .bar.bottom .controls{justify-content:center}
+  .bar.bottom .controls + .controls{border-left:0;border-top:1px solid rgba(216,183,106,.2);padding-top:8px;padding-left:0}
   .ctl{min-width:44px;height:44px;padding:0 12px}
-  .canvas-wrap{padding:10px}
-  .notice{font-size:.72rem}
+  .canvas-wrap{padding:10px;border-radius:20px}
+  .frame-corners{inset:6px}
+  .frame-corners i{width:18px;height:18px}
+  .notice{font-size:.7rem;padding:0 6px}
   .swipe-hint{display:block}
+  .shortcut-hint{display:none}
+  .viewer-error{padding:20px;border-radius:20px}
+  .viewer-error h2{font-size:1.25rem}
+  a.pg-back-home{width:44px;height:44px;padding:0;gap:0;justify-content:center;font-size:0;letter-spacing:0}
+  a.pg-back-home span{font-size:1rem}
 }
 @media(hover:none) and (pointer:coarse){
   .stage,.intro,.viewer{transform:none !important}
 }
 </style>
+<link rel="stylesheet" href="assets/premium-glass.css">
 </head>
 <body class="no-select">
 
-<div class="loader" id="loader">
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Preparing certificate viewer">
   <div class="seal-wrap">
     <svg class="seal-progress" width="132" height="132" viewBox="0 0 112 112" aria-hidden="true">
       <defs>
@@ -171,7 +266,7 @@ a{color:inherit;text-decoration:none}
   </div>
   <div class="loader-copy">
     <div class="loader-label">Preparing keepsake</div>
-    <div class="loader-pct" id="loader-pct">Loading…</div>
+    <div class="loader-pct" id="loader-pct" aria-live="polite">Loading…</div>
   </div>
 </div>
 
@@ -181,11 +276,12 @@ a{color:inherit;text-decoration:none}
 <main class="page">
   <section class="stage" id="stage">
     <aside class="intro" id="intro-panel">
-      <div>
+      <div class="intro-body">
         <div class="intro-top">
           <div>
             <div class="eyebrow">Protected viewer</div>
             <h1 class="title">Birth<br>Certificate</h1>
+            <p class="intro-sub">Yokshith Sai · 2025</p>
           </div>
           <div class="medallion" aria-hidden="true">
             <div class="medallion-rim"></div>
@@ -194,35 +290,85 @@ a{color:inherit;text-decoration:none}
             </div>
           </div>
         </div>
-        <p class="copy">A pearl-and-glass viewing room for Yokshith's birth certificate — the original PDF, rendered into a protected canvas presentation with viewing-only controls.</p>
+        <p class="copy">A protected, pearl-glass viewing room for Yokshith's original birth record — viewing only.</p>
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>Verified record</span>
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg>View only</span>
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 118 0v3"/></svg>PDF secured</span>
         </div>
+        <div class="intro-actions">
+          <button class="action primary" id="intro-fullscreen" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+            View fullscreen
+          </button>
+          <a class="action secondary" href="./yokshith.html">← Back to celebration</a>
+        </div>
+        <div class="record-card">
+          <div class="record-head"><span>Record at a glance</span><span class="record-count">1 page</span></div>
+          <dl class="record-grid">
+            <div><dt>Name</dt><dd>Bollineni Yokshith Sai</dd></div>
+            <div><dt>Born</dt><dd>02 September 2025</dd></div>
+            <div><dt>Place</dt><dd>Nellore, Andhra Pradesh</dd></div>
+            <div><dt>Registered</dt><dd>19 September 2025</dd></div>
+          </dl>
+        </div>
       </div>
-      <a class="back" href="./yokshith.html">← Back to Celebration</a>
+      <p class="intro-note">Protected canvas view · no download or copy controls.</p>
     </aside>
 
-    <section class="viewer" id="certificate-viewer" aria-label="View-only birth certificate viewer" oncontextmenu="return false;" draggable="false">
-      <div class="bar">
-        <button class="ctl" id="close-btn" type="button" aria-label="Back to celebration">✕</button>
-        <div class="bar-title">Birth Certificate</div>
-        <button class="ctl" id="fullscreen-btn" type="button" aria-label="Fullscreen viewer">⛶</button>
+    <section class="viewer" id="certificate-viewer" aria-label="View-only birth certificate viewer" aria-busy="true" oncontextmenu="return false;" draggable="false">
+      <div class="bar top">
+        <button class="ctl" id="close-btn" type="button" aria-label="Back to celebration" title="Back to celebration">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span class="btn-label">Back</span>
+        </button>
+        <div class="bar-title">Birth Certificate<span class="bar-sub">Yokshith Sai · 1 page</span></div>
+        <button class="ctl ctl-accent" id="fullscreen-btn" type="button" aria-label="Toggle fullscreen viewer" aria-pressed="false" title="Toggle fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+          <span class="btn-label" id="fullscreen-label">Fullscreen</span>
+        </button>
       </div>
 
       <div class="canvas-wrap" id="canvas-wrap" draggable="false">
+        <div class="frame-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="cert-skeleton" id="cert-skeleton"></div>
-        <canvas class="cert-canvas" id="pdf-canvas" draggable="false" aria-label="Rendered certificate page"></canvas>
-        <div class="page-spinner" id="page-spinner"><div class="mini-gem"></div></div>
+        <canvas class="cert-canvas" id="pdf-canvas" draggable="false" aria-label="Rendered certificate page">Your browser does not support the canvas element.</canvas>
+        <div class="page-spinner" id="page-spinner" aria-hidden="true"><div class="mini-gem"></div></div>
+        <div class="viewer-error" id="viewer-error" role="alert" hidden>
+          <div class="err-mark" aria-hidden="true">!</div>
+          <h2>Viewer unavailable</h2>
+          <p>The certificate could not be loaded. Check your connection, then try again.</p>
+          <div class="err-actions">
+            <button class="action primary" id="retry-btn" type="button">Try again</button>
+            <a class="action secondary" href="./yokshith.html">Back to celebration</a>
+          </div>
+        </div>
       </div>
 
-      <div class="bar">
-        <div class="controls"><button class="ctl" id="prev-btn" type="button" aria-label="Previous page">‹</button><span class="status" id="page-status">—</span><button class="ctl" id="next-btn" type="button" aria-label="Next page">›</button></div>
-        <div class="controls"><button class="ctl" id="zoom-out-btn" type="button" aria-label="Zoom out">−</button><span class="status" id="zoom-status">100%</span><button class="ctl" id="zoom-in-btn" type="button" aria-label="Zoom in">+</button><button class="ctl" id="reset-btn" type="button" aria-label="Reset zoom">Reset</button></div>
+      <div class="bar bottom">
+        <div class="controls" role="group" aria-label="Page navigation">
+          <button class="ctl" id="prev-btn" type="button" aria-label="Previous page" title="Previous page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="status" id="page-status" aria-live="polite" title="Page number">—</span>
+          <button class="ctl" id="next-btn" type="button" aria-label="Next page" title="Next page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="controls" role="group" aria-label="Zoom controls">
+          <button class="ctl" id="zoom-out-btn" type="button" aria-label="Zoom out" title="Zoom out">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+          </button>
+          <span class="status" id="zoom-status" aria-live="polite" title="Scale relative to original page size">—</span>
+          <button class="ctl" id="zoom-in-btn" type="button" aria-label="Zoom in" title="Zoom in">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button class="ctl" id="reset-btn" type="button" aria-label="Fit page to viewer" title="Fit page to viewer">Fit</button>
+        </div>
       </div>
+      <p class="shortcut-hint"><kbd>←</kbd><kbd>→</kbd> pages <span>·</span> <kbd>+</kbd><kbd>−</kbd> zoom <span>·</span> <kbd>0</kbd> fit <span>·</span> <kbd>F</kbd> fullscreen</p>
       <p class="swipe-hint">Swipe to turn pages · pinch to zoom</p>
-      <p class="notice">Viewing controls only. This is UI-level protection and does not make browser-delivered files impossible to extract.</p>
+      <p class="notice">View-only canvas · UI-level protection. Browser-delivered files can still be extracted.</p>
     </section>
   </section>
 </main>
@@ -231,7 +377,7 @@ a{color:inherit;text-decoration:none}
 <script>
 'use strict';
 const PDF_URL = './assets/yokshith-birth-certificate.pdf';
-const state = { pdf:null, page:1, pages:1, zoom:1, rendering:false, pending:false, firstRender:true };
+const state = { pdf:null, page:1, pages:1, zoom:1, fitScale:1, renderScale:1, rendering:false, pending:false, firstRender:true };
 
 const viewer = document.getElementById('certificate-viewer');
 const canvas = document.getElementById('pdf-canvas');
@@ -244,6 +390,10 @@ const prevBtn = document.getElementById('prev-btn');
 const nextBtn = document.getElementById('next-btn');
 const sealFill = document.getElementById('seal-fill');
 const loaderPct = document.getElementById('loader-pct');
+const errorBox = document.getElementById('viewer-error');
+const fullscreenBtn = document.getElementById('fullscreen-btn');
+const fullscreenLabel = document.getElementById('fullscreen-label');
+const introFullscreen = document.getElementById('intro-fullscreen');
 
 /* ---------- ambient decoration ---------- */
 function decorate(){
@@ -265,24 +415,44 @@ setLoaderProgress(6);
 /* ---------- controls state ---------- */
 function updateControls(){
   pageStatus.textContent = `${state.page} / ${state.pages}`;
-  zoomStatus.textContent = `${Math.round(state.zoom*100)}%`;
+  zoomStatus.textContent = `${Math.round((state.renderScale || 1) * 100)}%`;
   prevBtn.disabled = state.page <= 1;
   nextBtn.disabled = state.page >= state.pages;
 }
 
+function showViewerError(err){
+  console.error(err);
+  errorBox.hidden = false;
+  skeleton.classList.add('hidden');
+  viewer.setAttribute('aria-busy','false');
+  if(!state.pdf){ pageStatus.textContent = '—'; zoomStatus.textContent = '—'; }
+  if(!document.getElementById('loader').classList.contains('out')) loaderPct.textContent = 'Could not load';
+}
+
 async function renderPage(){
-  if(!state.pdf) return;
-  if(state.rendering){ state.pending = true; return; }
+  if(!state.pdf) return false;
+  if(state.rendering){ state.pending = true; return false; }
   state.rendering = true;
+  viewer.setAttribute('aria-busy','true');
+  errorBox.hidden = true;
   if(!state.firstRender) pageSpinner.classList.add('on');
+  let ok = true;
   try{
     const page = await state.pdf.getPage(state.page);
     const base = page.getViewport({scale:1});
-    const fit = Math.min((wrap.clientWidth - 10) / base.width, (wrap.clientHeight - 10) / base.height, 1.45);
+    const cs = getComputedStyle(wrap);
+    const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+    const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    const fit = Math.min((wrap.clientWidth - padX - 8) / base.width, (wrap.clientHeight - padY - 8) / base.height, 1.45);
+    state.fitScale = fit;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const viewport = page.getViewport({scale:Math.max(.35, fit * state.zoom)});
+    const scale = Math.max(.12, fit * state.zoom);
+    state.renderScale = scale;
+    const viewport = page.getViewport({scale});
     canvas.width = Math.floor(viewport.width * dpr); canvas.height = Math.floor(viewport.height * dpr);
     canvas.style.width = Math.floor(viewport.width)+'px'; canvas.style.height = Math.floor(viewport.height)+'px';
+    wrap.style.touchAction = viewport.width > (wrap.clientWidth - padX - 8) + 2 ? 'pan-x pan-y' : 'pan-y';
+    canvas.setAttribute('aria-label', `Birth certificate page ${state.page} of ${state.pages}`);
     const ctx = canvas.getContext('2d', {alpha:false}); ctx.setTransform(dpr,0,0,dpr,0,0);
     await page.render({canvasContext:ctx, viewport}).promise;
     if(state.firstRender){
@@ -290,16 +460,22 @@ async function renderPage(){
       canvas.classList.add('ready');
       state.firstRender = false;
     }
+  } catch(err){
+    ok = false;
+    showViewerError(err);
   } finally {
     state.rendering = false;
     pageSpinner.classList.remove('on');
+    viewer.setAttribute('aria-busy','false');
     updateControls();
     if(state.pending){ state.pending=false; renderPage(); }
   }
+  return ok;
 }
 
 async function loadPdf(){
   if(!window.pdfjsLib) throw new Error('PDF.js did not load');
+  viewer.setAttribute('aria-busy','true');
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   const loadingTask = pdfjsLib.getDocument({url:PDF_URL});
   loadingTask.onProgress = (p)=>{
@@ -308,28 +484,70 @@ async function loadPdf(){
   state.pdf = await loadingTask.promise;
   setLoaderProgress(92);
   state.pages = state.pdf.numPages;
-  await renderPage();
-  setLoaderProgress(100);
+  const ok = await renderPage();
+  if(ok) setLoaderProgress(100);
+  viewer.setAttribute('aria-busy','false');
 }
 
-function zoom(delta){ state.zoom = Math.min(2.8, Math.max(.55, +(state.zoom + delta).toFixed(2))); renderPage(); }
+function maxZoom(){ return Math.max(2.8, 1.6 / (state.fitScale || 1)); }
+function applyZoom(value){ state.zoom = Math.min(maxZoom(), Math.max(.55, +value.toFixed(2))); renderPage(); }
+function zoom(delta){ applyZoom(state.zoom + delta); }
+function fitPage(){ state.zoom = 1; renderPage(); }
+function toggleFullscreen(){
+  const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  if(fsEl){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+  const request = viewer.requestFullscreen || viewer.webkitRequestFullscreen;
+  if(request) request.call(viewer);
+}
+function retryLoad(){
+  errorBox.hidden = true;
+  skeleton.classList.remove('hidden');
+  canvas.classList.remove('ready');
+  state.pdf = null; state.page = 1; state.pages = 1; state.zoom = 1; state.fitScale = 1; state.renderScale = 1;
+  state.rendering = false; state.pending = false; state.firstRender = true;
+  pageStatus.textContent = '—'; zoomStatus.textContent = '—';
+  setLoaderProgress(8);
+  viewer.setAttribute('aria-busy','true');
+  loadPdf().catch(showViewerError);
+}
+
 function blockViewerActions(e){ e.preventDefault(); e.stopPropagation(); }
 ['contextmenu','dragstart','drop'].forEach(type=>viewer.addEventListener(type, blockViewerActions, true));
 document.addEventListener('keydown', e=>{
+  if(e.target instanceof Element && e.target.matches('input,textarea,select')) return;
   const key=e.key.toLowerCase();
   if((e.ctrlKey || e.metaKey) && (key==='p' || key==='s')) blockViewerActions(e);
-  if(key==='arrowright') nextBtn.click();
-  if(key==='arrowleft') prevBtn.click();
+  if(key==='arrowright'){ e.preventDefault(); nextBtn.click(); }
+  if(key==='arrowleft'){ e.preventDefault(); prevBtn.click(); }
+  if(key==='+' || key==='='){ e.preventDefault(); zoom(.15); }
+  if(key==='-' || key==='_'){ e.preventDefault(); zoom(-.15); }
+  if(key==='0'){ e.preventDefault(); fitPage(); }
+  if(key==='f'){ e.preventDefault(); toggleFullscreen(); }
 });
 
 document.getElementById('close-btn').onclick = () => { location.href = './yokshith.html'; };
-document.getElementById('fullscreen-btn').onclick = () => { if(document.fullscreenElement) document.exitFullscreen(); else viewer.requestFullscreen && viewer.requestFullscreen(); };
+fullscreenBtn.onclick = toggleFullscreen;
+introFullscreen.onclick = toggleFullscreen;
+document.getElementById('retry-btn').onclick = retryLoad;
 prevBtn.onclick = () => { if(state.page > 1){ state.page--; renderPage(); } };
 nextBtn.onclick = () => { if(state.page < state.pages){ state.page++; renderPage(); } };
 document.getElementById('zoom-out-btn').onclick = () => zoom(-.15);
 document.getElementById('zoom-in-btn').onclick = () => zoom(.15);
-document.getElementById('reset-btn').onclick = () => { state.zoom = 1; renderPage(); };
-window.addEventListener('resize', renderPage);
+document.getElementById('reset-btn').onclick = fitPage;
+function syncFullscreenUI(){
+  const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  fullscreenBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  fullscreenLabel.textContent = active ? 'Exit' : 'Fullscreen';
+  if(state.pdf) setTimeout(renderPage, 140);
+}
+document.addEventListener('fullscreenchange', syncFullscreenUI);
+document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
+if(!(viewer.requestFullscreen || viewer.webkitRequestFullscreen)){
+  fullscreenBtn.hidden = true;
+  introFullscreen.hidden = true;
+}
+let resizeTimer = 0;
+window.addEventListener('resize', ()=>{ clearTimeout(resizeTimer); resizeTimer = setTimeout(renderPage, 150); });
 
 /* ---------- touch: swipe to turn page, pinch to zoom ---------- */
 (function touchGestures(){
@@ -351,8 +569,7 @@ window.addEventListener('resize', renderPage);
       e.preventDefault();
       const [a,b] = e.touches;
       const dist = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
-      state.zoom = Math.min(2.8, Math.max(.55, +(pinchStartZoom * (dist/pinchStartDist)).toFixed(2)));
-      renderPage();
+      applyZoom(pinchStartZoom * (dist/pinchStartDist));
     }
   }, {passive:false});
   wrap.addEventListener('touchend', (e)=>{
@@ -360,7 +577,7 @@ window.addEventListener('resize', renderPage);
     if(e.changedTouches.length !== 1) return;
     const dx = e.changedTouches[0].clientX - touchStartX;
     const dy = e.changedTouches[0].clientY - touchStartY;
-    if(Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4){
+    if(wrap.scrollWidth <= wrap.clientWidth + 2 && Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4){
       if(dx < 0) nextBtn.click(); else prevBtn.click();
     }
   }, {passive:true});
@@ -374,22 +591,32 @@ window.addEventListener('resize', renderPage);
   const canHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!canHover || reduceMotion) return;
+  let raf = 0;
   stage.addEventListener('mousemove', (e)=>{
-    const r = stage.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - .5;
-    const py = (e.clientY - r.top) / r.height - .5;
-    intro.style.transform = `rotateY(${px*3}deg) rotateX(${-py*3}deg)`;
-    view.style.transform = `rotateY(${px*1.2}deg) rotateX(${-py*1.2}deg)`;
-  });
+    if(raf) return;
+    raf = requestAnimationFrame(()=>{
+      raf = 0;
+      const r = stage.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - .5;
+      const py = (e.clientY - r.top) / r.height - .5;
+      intro.style.transform = `rotateY(${px*3}deg) rotateX(${-py*3}deg)`;
+      view.style.transform = `rotateY(${px*1.2}deg) rotateX(${-py*1.2}deg)`;
+    });
+  }, {passive:true});
   stage.addEventListener('mouseleave', ()=>{
+    if(raf){ cancelAnimationFrame(raf); raf = 0; }
     intro.style.transform = ''; view.style.transform = '';
   });
 })();
 
 decorate();
 loadPdf()
-  .catch((err)=>{ console.error(err); loaderPct.textContent = 'Could not load'; })
+  .catch(showViewerError)
   .finally(()=>setTimeout(()=>document.getElementById('loader').classList.add('out'),450));
 </script>
+<script src="assets/premium-3d.js" defer></script>
+
+<!-- Back to main page -->
+<a href="index.html" class="pg-back-home" aria-label="Back to main page"><span aria-hidden="true">←</span> Back to Main Page</a>
 </body>
 </html>
